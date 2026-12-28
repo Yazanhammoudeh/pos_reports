@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The Java POS serves plain HTTP on the restaurant LAN. Android 9 (API 28) and later
+    block cleartext traffic by default, which would make every request fail with a
+    cleartext-not-permitted error.
+
+    Cleartext cannot be scoped to the LAN here: a network security config matches literal
+    domains or hostnames, not CIDR ranges, and the POS address is entered by the user at
+    setup time, so it is not known when the APK is built.
+
+    This is acceptable because the tablet and the POS sit on the same isolated restaurant
+    network. If the POS ever terminates TLS, remove this file and drop the
+    android:networkSecurityConfig attribute from AndroidManifest.xml.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>
