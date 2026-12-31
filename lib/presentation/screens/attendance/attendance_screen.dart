@@ -7,6 +7,7 @@ import 'package:intl/intl.dart' hide TextDirection;
 import '../../../core/theme/app_theme.dart';
 import '../../../data/dto/attendance_dto.dart';
 import '../../providers/app_providers.dart';
+import 'attendance_pdf_screen.dart';
 
 /// List report for user attendance: period filters + horizontal-scroll table.
 class AttendanceScreen extends ConsumerWidget {
@@ -245,82 +246,6 @@ class AttendanceScreen extends ConsumerWidget {
     );
   }
 
-  /// Opens the per-row details dialog for an attendance record.
-  /// Step 2.1: fetches the PDF bytes via attendancePdfProvider(id) with
-  /// loading/error states. The embedded PDF viewer comes in the next step.
-  Future<void> _openDetailsDialog(
-    BuildContext context,
-    WidgetRef ref,
-    int id,
-  ) {
-    return showDialog<void>(
-      context: context,
-      builder: (_) => Consumer(
-        builder: (context, ref, _) {
-          final pdfAsync = ref.watch(attendancePdfProvider(id));
-          return Directionality(
-            textDirection: TextDirection.rtl,
-            child: AlertDialog(
-              title: const Text('تفاصيل الحضور'),
-              content: SizedBox(
-                width: 320,
-                child: pdfAsync.when(
-                  loading: () => const Padding(
-                    padding: EdgeInsets.all(24),
-                    child: Center(child: CircularProgressIndicator()),
-                  ),
-                  error: (error, _) => Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        describeFailure(error),
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: GctColors.red),
-                      ),
-                      const SizedBox(height: 8),
-                      OutlinedButton.icon(
-                        onPressed: () =>
-                            ref.invalidate(attendancePdfProvider(id)),
-                        icon: const Icon(Icons.refresh),
-                        label: const Text('إعادة المحاولة'),
-                      ),
-                    ],
-                  ),
-                  data: (pdf) => Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Icon(Icons.picture_as_pdf,
-                          size: 44, color: GctColors.red),
-                      const SizedBox(height: 8),
-                      Text(
-                        pdf.fileName,
-                        style: const TextStyle(fontWeight: FontWeight.w700),
-                      ),
-                      const SizedBox(height: 4),
-                      Text('${pdf.bytes.length} bytes'),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'عارض PDF سيُضاف في الخطوة القادمة',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: GctColors.muted),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
-                  child: const Text('إغلاق'),
-                ),
-              ],
-            ),
-          );
-        },
-      ),
-    );
-  }
-
   Widget _buildError(BuildContext context, WidgetRef ref, Object error) {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -440,8 +365,12 @@ class AttendanceScreen extends ConsumerWidget {
                           icon: const Icon(Icons.visibility_outlined,
                               size: 20, color: GctColors.blue),
                           tooltip: 'عرض التفاصيل',
-                          onPressed: () =>
-                              _openDetailsDialog(context, ref, r.id),
+                          onPressed: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  AttendancePdfScreen(recordId: r.id),
+                            ),
+                          ),
                         ),
                       ),
                     ],
