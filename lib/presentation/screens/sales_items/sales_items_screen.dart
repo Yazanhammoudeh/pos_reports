@@ -134,9 +134,10 @@ class SalesItemsScreen extends ConsumerWidget {
         spacing: 12,
         runSpacing: 8,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            textDirection: TextDirection.rtl,
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               OutlinedButton.icon(
                 onPressed: () => _pickDate(context, ref, true),
@@ -144,7 +145,7 @@ class SalesItemsScreen extends ConsumerWidget {
                 label: Text(_date.format(from)),
               ),
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
+                padding: EdgeInsets.symmetric(horizontal: 4),
                 child: Text('إلى', style: TextStyle(color: GctColors.muted)),
               ),
               OutlinedButton.icon(

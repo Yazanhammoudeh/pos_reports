@@ -149,9 +149,10 @@ class AttendanceScreen extends ConsumerWidget {
         spacing: 12,
         runSpacing: 8,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            textDirection: TextDirection.rtl,
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               OutlinedButton.icon(
                 onPressed: () => _pickDate(context, ref, true),
@@ -159,7 +160,7 @@ class AttendanceScreen extends ConsumerWidget {
                 label: Text(_date.format(from)),
               ),
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
+                padding: EdgeInsets.symmetric(horizontal: 4),
                 child: Text('إلى', style: TextStyle(color: GctColors.muted)),
               ),
               OutlinedButton.icon(
@@ -196,8 +197,10 @@ class AttendanceScreen extends ConsumerWidget {
               ),
             ],
           ),
-          Row(
-            mainAxisSize: MainAxisSize.min,
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               DropdownButton<int>(
                 value: selectedUserId,
@@ -233,7 +236,6 @@ class AttendanceScreen extends ConsumerWidget {
                     .read(attendanceUserIdProvider.notifier)
                     .state = (value == null || value == 0) ? null : value,
               ),
-              const SizedBox(width: 8),
               FilledButton.icon(
                 onPressed: () => ref.invalidate(attendanceProvider),
                 icon: const Icon(Icons.search),

@@ -221,9 +221,10 @@ class DashboardScreen extends ConsumerWidget {
         spacing: 12,
         runSpacing: 8,
         children: [
-          Row(
-            mainAxisSize: MainAxisSize.min,
-            textDirection: TextDirection.rtl,
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               OutlinedButton.icon(
                 onPressed: () => _pickDate(context, ref, true),
@@ -231,7 +232,7 @@ class DashboardScreen extends ConsumerWidget {
                 label: Text(_date.format(from)),
               ),
               const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 8),
+                padding: EdgeInsets.symmetric(horizontal: 4),
                 child: Text('إلى', style: TextStyle(color: GctColors.muted)),
               ),
               OutlinedButton.icon(
@@ -321,7 +322,8 @@ class DashboardScreen extends ConsumerWidget {
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 12,
           crossAxisSpacing: 12,
-          childAspectRatio: constraints.maxWidth < 700 ? 2.6 : 2.2,
+          // 2.2 gives cards enough height on narrow phones when titles wrap.
+          childAspectRatio: 2.2,
           children: [
             KpiCard(
               title: 'إجمالي المبيعات',
