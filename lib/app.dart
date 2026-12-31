@@ -8,6 +8,7 @@ import 'presentation/providers/app_providers.dart';
 import 'presentation/screens/config/server_config_screen.dart';
 import 'presentation/screens/dashboard/dashboard_screen.dart';
 import 'presentation/screens/login/login_screen.dart';
+import 'presentation/widgets/exit_confirm.dart';
 
 class GctReportsApp extends StatelessWidget {
   const GctReportsApp({super.key});
@@ -16,6 +17,7 @@ class GctReportsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'GCT POS Reports',
+      navigatorKey: appNavigatorKey,
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       darkTheme: buildAppTheme(brightness: Brightness.dark),
@@ -32,7 +34,7 @@ class GctReportsApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const _AppGate(),
+      home: const ExitGuard(child: _AppGate()),
     );
   }
 }
