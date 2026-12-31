@@ -246,6 +246,25 @@ class AttendanceScreen extends ConsumerWidget {
     );
   }
 
+  void _showOpenShiftDialog(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => Directionality(
+        textDirection: TextDirection.rtl,
+        child: AlertDialog(
+          title: const Text('تفاصيل الحضور'),
+          content: const Text('الوردية لم تُغلق بعد — لا يتوفر تقرير PDF.'),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('حسناً'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _buildError(BuildContext context, WidgetRef ref, Object error) {
     return Container(
       padding: const EdgeInsets.all(20),
@@ -361,17 +380,31 @@ class AttendanceScreen extends ConsumerWidget {
                           : '—')),
                       DataCell(Text('${r.shiftNo}')),
                       DataCell(
-                        IconButton(
-                          icon: const Icon(Icons.visibility_outlined,
-                              size: 20, color: GctColors.blue),
-                          tooltip: 'عرض التفاصيل',
-                          onPressed: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) =>
-                                  AttendancePdfScreen(recordId: r.id),
-                            ),
-                          ),
-                        ),
+                        r.clockedOut
+                            ? IconButton(
+                                icon: const Icon(Icons.visibility_outlined,
+                                    size: 20, color: GctColors.blue),
+                                tooltip: 'عرض التفاصيل',
+                                onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute(
+                                    builder: (_) =>
+                                        AttendancePdfScreen(recordId: r.id),
+                                  ),
+                                ),
+                              )
+                            // Open shift (no clock-out time): the server PDF
+                            // endpoint returns 500, so don't call it at all.
+                            : IconButton(
+                                icon: Icon(
+                                  Icons.visibility_outlined,
+                                  size: 20,
+                                  color: isDark
+                                      ? Colors.white24
+                                      : Colors.black26,
+                                ),
+                                tooltip: 'الوردية لم تُغلق بعد',
+                                onPressed: () => _showOpenShiftDialog(context),
+                              ),
                       ),
                     ],
                   );
